@@ -58,13 +58,8 @@ export function App() {
       <SvgSprite />
       <div className="portfolio-sheet" id="top">
         <BinderHoles />
-        <TopBar />
-        <ModeSwitcher
-          viewMode={viewMode}
-          onSwitchView={handleSwitchView}
-          theme={theme}
-          onToggleTheme={handleToggleTheme}
-        />
+        <TopBar theme={theme} onToggleTheme={handleToggleTheme} />
+        <ModeSwitcher viewMode={viewMode} onSwitchView={handleSwitchView} />
 
         <div id="itPortfolioView" className={isItHidden ? 'view-hidden' : undefined}>
           <HeroSection onSwitchView={handleSwitchView} />

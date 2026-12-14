@@ -1,11 +1,9 @@
 import { Icon } from '../common/Icon';
 
 /**
- * Mode switcher bar for toggling between IT, Creative, Both, Dark Mode, and Print views.
+ * Mode switcher bar for toggling between IT, Creative, Both, and Print views.
  */
-export function ModeSwitcher({ viewMode, onSwitchView, theme, onToggleTheme }) {
-  const isDark = theme === 'dark';
-
+export function ModeSwitcher({ viewMode, onSwitchView }) {
   return (
     <div className="mode-switcher-bar" role="region" aria-label="Portfolio Mode Switcher">
       <div className="mode-buttons">
@@ -34,16 +32,6 @@ export function ModeSwitcher({ viewMode, onSwitchView, theme, onToggleTheme }) {
           onClick={() => onSwitchView('both')}
         >
           <Icon id="ico-layers" size="sm" /> View Both Sheets
-        </button>
-        <button
-          type="button"
-          className="btn-pad ghost-btn"
-          id="btnToggleTheme"
-          onClick={onToggleTheme}
-          aria-pressed={isDark}
-        >
-          <Icon id={isDark ? 'ico-sun' : 'ico-moon'} size="sm" />{' '}
-          {isDark ? 'Light Mode' : 'Dark Mode'}
         </button>
         <button type="button" className="btn-pad ghost-btn" onClick={() => window.print()}>
           <Icon id="ico-printer" size="sm" /> Print / Save PDF

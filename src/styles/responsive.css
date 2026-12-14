@@ -43,7 +43,8 @@
   }
 
   .mode-switcher-bar,
-  .filter-row {
+  .filter-row,
+  .theme-toggle-btn {
     display: none !important;
   }
 

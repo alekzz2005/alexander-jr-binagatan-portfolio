@@ -26,6 +26,11 @@ export const FILM_PRODUCTIONS = [
         iconId: 'ico-play',
       },
       {
+        label: 'View Poster',
+        href: 'https://drive.google.com/file/d/1Q5eaaLvbehYfZL4W3HW7f8RIETrn5Aaa/view?usp=sharing',
+        iconId: 'ico-image',
+      },
+      {
         label: 'Trailer Cert',
         href: 'https://drive.google.com/file/d/1k3hDTvEtZBXAXXCSsE0QXUzg0VlomsAv/view?usp=sharing',
         iconId: 'ico-award',
@@ -40,7 +45,7 @@ export const FILM_PRODUCTIONS = [
   {
     id: 'beauty-and-a-beat',
     title: '“Beauty and a Beat” — Alcoy Beach MV',
-    badge: '900K+ Views • National News',
+    badge: '900K+ Views',
     role: 'Filmmaker & Editor • Antig Tingko Beach, Alcoy (Apr–May 2026)',
     description: (
       <>
@@ -51,8 +56,13 @@ export const FILM_PRODUCTIONS = [
     ),
     links: [
       {
-        label: 'Watch Music Video (Sample Link)',
-        href: 'https://www.facebook.com/share/v/SAMPLE-BEAUTY-AND-A-BEAT-MV/',
+        label: 'Watch Music Video',
+        href: 'https://www.facebook.com/share/v/1Cjm1hq6X3/',
+        iconId: 'ico-play',
+      },
+      {
+        label: 'Brigada News Feature',
+        href: 'https://www.facebook.com/share/v/1Fn9LP7e12/',
         iconId: 'ico-link',
       },
     ],
