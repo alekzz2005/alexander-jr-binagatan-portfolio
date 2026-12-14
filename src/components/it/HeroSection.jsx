@@ -52,7 +52,7 @@ export function HeroSection({ onSwitchView }) {
                   e.preventDefault();
                   onSwitchView('creative');
                 }}
-                style={{ color: '#9d174d' }}
+                style={{ color: 'var(--accent-creative)' }}
               >
                 Open Creative Side →
               </a>

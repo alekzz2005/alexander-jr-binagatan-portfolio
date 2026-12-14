@@ -7,7 +7,7 @@ import { Icon } from '../common/Icon';
 export function CreativeBanner({ onSwitchView }) {
   return (
     <div className="creative-banner" id="creative">
-      <span className="hand-note" style={{ color: '#9d174d' }}>
+      <span className="hand-note" style={{ color: 'var(--accent-creative)' }}>
         {CREATIVE_BANNER.handNote}
       </span>
       <h2>

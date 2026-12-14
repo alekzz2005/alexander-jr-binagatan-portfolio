@@ -9,14 +9,15 @@ html {
 body {
   margin: 0;
   padding: 24px 14px 56px;
-  background-color: #e9e3d5;
+  background-color: var(--desk-bg);
   background-image:
-    radial-gradient(rgba(30, 36, 43, 0.06) 1px, transparent 0),
-    linear-gradient(135deg, #ece6d8 0%, #e2dac9 100%);
+    radial-gradient(var(--desk-dot) 1px, transparent 0),
+    linear-gradient(135deg, var(--desk-grad-start) 0%, var(--desk-grad-end) 100%);
   background-size: 18px 18px, 100% 100%;
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.58;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .icon {
@@ -55,6 +56,13 @@ body {
     6px 6px 0px rgba(30, 36, 43, 0.12);
   padding: 28px 28px 42px 58px;
   overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-theme="dark"] .portfolio-sheet {
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.48),
+    6px 6px 0px rgba(0, 0, 0, 0.36);
 }
 
 /* Red Margin Line & Binder Holes */
@@ -85,9 +93,14 @@ body {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #e3dccb;
+  background: var(--binder-hole-bg);
   border: 1.5px solid rgba(44, 53, 64, 0.35);
   box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="dark"] .binder-hole {
+  border-color: rgba(148, 163, 184, 0.35);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.55);
 }
 
 /* Top Header / Meta Strip */
@@ -123,7 +136,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--switcher-bg);
   border: 1.5px solid var(--border-sketch);
   border-radius: 8px;
   padding: 12px 16px;
@@ -146,10 +159,10 @@ body {
   padding: 9px 15px;
   border-radius: 6px;
   border: 2px solid var(--border-sketch);
-  background: #ffffff;
+  background: var(--surface-solid);
   color: var(--ink);
   box-shadow: 2px 2px 0px var(--border-sketch);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, color 0.15s ease;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -166,10 +179,24 @@ body {
   box-shadow: 1px 1px 0px var(--border-sketch);
 }
 
-.btn-pad.active-it {
+.btn-pad.ghost-btn {
+  background: var(--paper-bg);
+  font-size: 0.78rem;
+  padding: 7px 12px;
+}
+
+.btn-pad.active-it,
+.btn-pad.ghost-btn.active-it {
   background: var(--accent-blue);
   color: #ffffff;
   border-color: #13359b;
+}
+
+[data-theme="dark"] .btn-pad.active-it,
+[data-theme="dark"] .btn-pad.ghost-btn.active-it {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #60a5fa;
 }
 
 .btn-pad.creative-btn {
@@ -184,10 +211,10 @@ body {
   border-color: #6b0f34;
 }
 
-.btn-pad.ghost-btn {
-  background: var(--paper-bg);
-  font-size: 0.78rem;
-  padding: 7px 12px;
+[data-theme="dark"] .btn-pad.active-creative {
+  background: #be185d;
+  color: #ffffff;
+  border-color: #f472b6;
 }
 
 /* Section Headers */
@@ -216,6 +243,10 @@ body {
   padding: 2px 7px;
   border-radius: 4px;
   font-size: 0.78rem;
+}
+
+[data-theme="dark"] .section-heading .sec-num {
+  color: #f8fafc;
 }
 
 .pad-footer {

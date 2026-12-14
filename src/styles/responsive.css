@@ -17,6 +17,21 @@
 }
 
 @media print {
+  :root,
+  [data-theme="dark"] {
+    --paper-bg: #ffffff;
+    --ink: #1e242b;
+    --ink-muted: #52606d;
+    --border-sketch: #2c3540;
+    --border-subtle: #cbd5e1;
+    --card-bg: #ffffff;
+    --surface-solid: #ffffff;
+    --surface-muted: #f8fafc;
+    --sticky-bg: #fffbeb;
+    --accent-blue: #1d4ed8;
+    --accent-creative: #9d174d;
+  }
+
   body {
     background: #ffffff;
     padding: 0;

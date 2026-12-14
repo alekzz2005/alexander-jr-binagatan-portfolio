@@ -1,5 +1,7 @@
+import { Icon } from '../common/Icon';
+
 /**
- * Reusable project card supporting featured styling and category metadata.
+ * Reusable project card supporting featured styling, optional links, and category metadata.
  */
 export function ProjectCard({ project, visible }) {
   const cardClassName = `sketch-card${project.featured ? ' featured-card' : ''}`;
@@ -19,6 +21,22 @@ export function ProjectCard({ project, visible }) {
         </div>
         <div className="card-role">{project.role}</div>
         <p className="card-desc">{project.description}</p>
+        {project.links && project.links.length > 0 && (
+          <div className="project-links-row">
+            {project.links.map((link) => (
+              <a
+                key={link.href}
+                className="project-link-btn"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon id={link.iconId || 'ico-link'} size="sm" /> {link.label}
+              </a>
+            ))}
+          </div>
+        )}
+        {project.note && <p className="project-note">{project.note}</p>}
       </div>
       <div className="stack-pills">
         {project.stack.map((tech) => (

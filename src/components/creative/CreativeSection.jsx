@@ -3,7 +3,7 @@ import { Icon } from '../common/Icon';
 import { SectionHeading } from '../common/SectionHeading';
 import { CreativeBanner } from './CreativeBanner';
 
-const CREATIVE_BADGE_STYLE = { background: '#9d174d' };
+const CREATIVE_BADGE_STYLE = { background: 'var(--accent-creative)' };
 
 /**
  * Creative Portfolio View: filmmaking, video productions, script excerpt, and graphic design.
@@ -27,7 +27,7 @@ export function CreativeSection({ isHidden, onSwitchView }) {
                   <h3 className="card-title">{item.title}</h3>
                   <span className="tag-badge creative-badge">{item.badge}</span>
                 </div>
-                <div className="card-role" style={{ color: '#9d174d' }}>
+                <div className="card-role" style={{ color: 'var(--accent-creative)' }}>
                   {item.role}
                 </div>
                 <p className="card-desc">{item.description}</p>

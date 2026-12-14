@@ -60,11 +60,11 @@
 
 /* Sticky / Index Notes Card */
 .sticky-spec {
-  background: #fffbeb;
-  border: 1.5px solid #d97706;
+  background: var(--sticky-bg);
+  border: 1.5px solid var(--sticky-border);
   border-radius: 4px 10px 6px 4px;
   padding: 14px 16px;
-  box-shadow: 3px 4px 0px rgba(180, 83, 9, 0.16);
+  box-shadow: 3px 4px 0px var(--sticky-shadow);
   transform: rotate(0.7deg);
 }
 
@@ -75,7 +75,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--accent-amber);
-  border-bottom: 1px solid rgba(180, 83, 9, 0.25);
+  border-bottom: 1px solid var(--sticky-divider);
   padding-bottom: 5px;
   display: flex;
   align-items: center;
@@ -91,7 +91,7 @@
 
 .spec-list li {
   padding: 4px 0;
-  border-bottom: 1px dotted rgba(180, 83, 9, 0.22);
+  border-bottom: 1px dotted var(--sticky-item-divider);
   display: flex;
   justify-content: space-between;
   gap: 8px;
@@ -127,10 +127,11 @@
   padding: 5px 10px;
   border-radius: 999px;
   border: 1.5px solid var(--border-subtle);
-  background: #ffffff;
+  background: var(--surface-solid);
   color: var(--ink-muted);
   cursor: pointer;
   font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .chip-btn.active,
@@ -160,7 +161,7 @@
 
 .sketch-card.featured-card {
   border-width: 2px;
-  background: #ffffff;
+  background: var(--surface-solid);
 }
 
 .card-top {
@@ -195,6 +196,12 @@
   color: #0c4a6e;
 }
 
+[data-theme="dark"] .tag-badge.role-badge {
+  background: rgba(14, 165, 233, 0.16);
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+
 .tag-badge.creative-badge {
   background: var(--accent-creative-soft);
   border-color: var(--accent-creative);
@@ -215,6 +222,42 @@
   color: var(--ink);
 }
 
+.project-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.project-link-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1.5px solid var(--accent-blue);
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.project-link-btn:hover {
+  background: var(--accent-blue);
+  color: #ffffff;
+}
+
+.project-note {
+  margin: -4px 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
 .stack-pills {
   display: flex;
   flex-wrap: wrap;
@@ -227,11 +270,11 @@
 .pill {
   font-family: var(--font-mono);
   font-size: 0.71rem;
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
   border-radius: 4px;
   padding: 2px 6px;
-  color: #334155;
+  color: var(--pill-text);
 }
 
 /* Experience Timeline */
@@ -283,7 +326,7 @@
 /* Matrix Table */
 .table-wrap {
   overflow-x: auto;
-  background: #ffffff;
+  background: var(--surface-solid);
   border: 1.5px solid var(--border-sketch);
   border-radius: 6px;
   box-shadow: var(--shadow-sketch);
@@ -298,7 +341,7 @@ table.sketch-table {
 table.sketch-table th,
 table.sketch-table td {
   padding: 9px 12px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-subtle);
   text-align: left;
   vertical-align: top;
 }
@@ -306,7 +349,7 @@ table.sketch-table td {
 table.sketch-table th {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  background: #f8fafc;
+  background: var(--surface-muted);
   border-bottom: 2px solid var(--border-sketch);
   text-transform: uppercase;
 }
@@ -315,19 +358,68 @@ table.sketch-table tr:last-child td {
   border-bottom: none;
 }
 
-/* Certs & Honors */
+/* Certs & Honors (Clustered) */
+.cert-clusters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cert-cluster {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-sketch);
+  border-radius: 7px;
+  padding: 13px 15px 15px;
+  box-shadow: var(--shadow-sketch);
+}
+
+.cert-cluster-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 9px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px dashed var(--border-subtle);
+}
+
+.cert-cluster-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cert-cluster-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-sketch);
+  background: var(--accent-amber-soft);
+  color: var(--ink);
+}
+
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 11px;
 }
 
 .cert-card {
-  background: #ffffff;
+  background: var(--surface-solid);
   border: 1.5px solid var(--border-subtle);
   border-radius: 6px;
-  padding: 12px 14px;
-  font-size: 0.87rem;
+  padding: 11px 13px;
+  font-size: 0.86rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -374,6 +466,11 @@ table.sketch-table tr:last-child td {
   box-shadow: 3px 3px 0px rgba(157, 23, 77, 0.16);
 }
 
+[data-theme="dark"] .creative-banner {
+  background: linear-gradient(120deg, #2a1824 0%, #242116 100%);
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4);
+}
+
 .creative-banner h2 {
   margin: 0 0 6px;
   font-size: 1.35rem;
@@ -397,6 +494,10 @@ table.sketch-table tr:last-child td {
   margin: 12px 0;
 }
 
+[data-theme="dark"] .script-box {
+  background: #0d1117;
+}
+
 .link-pills-row {
   display: flex;
   flex-wrap: wrap;
@@ -410,7 +511,7 @@ table.sketch-table tr:last-child td {
   padding: 6px 11px;
   border-radius: 5px;
   border: 1.5px solid var(--border-sketch);
-  background: #ffffff;
+  background: var(--surface-solid);
   color: var(--ink);
   text-decoration: none;
   font-weight: 600;
