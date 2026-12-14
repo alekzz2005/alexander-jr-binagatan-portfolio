@@ -1,0 +1,38 @@
+@media (max-width: 780px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-sheet {
+    padding: 20px 16px 36px 40px;
+  }
+
+  .portfolio-sheet::before {
+    left: 28px;
+  }
+
+  .binder-holes {
+    left: 6px;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .portfolio-sheet {
+    box-shadow: none;
+    border: 1px solid #94a3b8;
+  }
+
+  .mode-switcher-bar,
+  .filter-row {
+    display: none !important;
+  }
+
+  .view-hidden {
+    display: block !important;
+  }
+}

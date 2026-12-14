@@ -1,0 +1,21 @@
+:root {
+  --paper-bg: #fbf8f1;
+  --paper-ruled: rgba(120, 152, 188, 0.17);
+  --margin-line: rgba(214, 92, 92, 0.35);
+  --ink: #1e242b;
+  --ink-muted: #52606d;
+  --pencil-light: #7b8794;
+  --accent-blue: #1d4ed8;
+  --accent-blue-soft: rgba(29, 78, 216, 0.08);
+  --accent-amber: #b45309;
+  --accent-amber-soft: #fef3c7;
+  --accent-creative: #9d174d;
+  --accent-creative-soft: #fce7f3;
+  --border-sketch: #2c3540;
+  --border-subtle: #cbd5e1;
+  --card-bg: rgba(255, 253, 248, 0.9);
+  --shadow-sketch: 3px 3px 0px rgba(30, 36, 43, 0.16);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-hand: "Bradley Hand", "Comic Sans MS", "Segoe Print", cursive, var(--font-sans);
+}
