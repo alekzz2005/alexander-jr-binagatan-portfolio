@@ -100,13 +100,8 @@ export const FILM_PRODUCTIONS = [
         iconId: 'ico-play',
       },
       {
-        label: 'TikTok Short',
-        href: 'https://vt.tiktok.com/ZSSRRpwWy/',
-        iconId: 'ico-play',
-      },
-      {
         label: 'Whispers in the Glass',
-        href: 'https://vt.tiktok.com/@a_lekzz?_t=8hlNZpkOKuX&_r=1',
+        href: 'https://www.tiktok.com/@a_lekzz/video/7244439444537855237?is_from_webapp=1&sender_device=pc',
         iconId: 'ico-play',
       },
     ],
